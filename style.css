@@ -1,0 +1,634 @@
+/* ============================================
+   抖阴 - 落地页样式表
+   Dark theme, short-video style, strong visual
+   ============================================ */
+
+/* ---------- Reset ---------- */
+* { box-sizing: border-box; }
+html, body, div, section, header, footer, aside, ul, ol, li,
+button, input, textarea, select, h1, h2, h3, h4, h5, h6, em, i, strong, p, span, blockquote {
+    margin: 0; padding: 0;
+}
+h1, h2, h3, h4, h5, h6, th, i, input, textarea, button, select {
+    font-weight: normal; font-style: normal;
+}
+ul, ol { list-style: none; }
+a { text-decoration: none; color: inherit; }
+img { border: none; vertical-align: top; }
+button { border: none; cursor: pointer; background: none; }
+
+html {
+    height: 100%;
+    font-size: 100px; /* 1rem = 100px on 375px design */
+}
+
+body {
+    font-family: "PingFang SC", "Microsoft YaHei", "SF Pro SC", "SF Pro Text", Helvetica, Arial, sans-serif;
+    background: #171823;
+    color: #fff;
+    font-size: 0.14rem;
+    width: 100%;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Container ---------- */
+.container {
+    max-width: 7.5rem;
+    margin: 0 auto;
+    position: relative;
+    min-height: 100vh;
+}
+
+/* ---------- Scrollbar hide ---------- */
+::-webkit-scrollbar { display: none; }
+
+/* ============================================
+   1. TOP NAV
+   ============================================ */
+.top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.12rem 0.16rem;
+    background: rgba(23, 24, 35, 0.95);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.top-nav .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.08rem;
+}
+
+.top-nav .brand .logo-text {
+    font-size: 0.36rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #ff034f, #ff6b35);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.top-nav .brand .subtitle {
+    font-size: 0.1rem;
+    color: #999;
+    max-width: 1.6rem;
+    line-height: 1.3;
+}
+
+.top-nav .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 0.12rem;
+}
+
+.top-nav .nav-links a {
+    font-size: 0.11rem;
+    color: #ccc;
+    transition: color 0.2s;
+    white-space: nowrap;
+}
+
+.top-nav .nav-links a:hover {
+    color: #ff034f;
+}
+
+.nav-icon {
+    width: 0.2rem;
+    height: 0.2rem;
+    display: inline-block;
+    vertical-align: middle;
+    margin-right: 0.04rem;
+}
+
+/* ============================================
+   2. HERO SECTION
+   ============================================ */
+.hero {
+    position: relative;
+    padding: 0.6rem 0.24rem 0.4rem;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Background glow */
+.hero::before {
+    content: '';
+    position: absolute;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4rem;
+    height: 4rem;
+    background: radial-gradient(circle, rgba(255, 3, 79, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hero .brand-big {
+    font-size: 0.8rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, #ff034f, #ff6b35, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 0.05em;
+    position: relative;
+    display: inline-block;
+}
+
+.hero .slogan {
+    font-size: 0.28rem;
+    font-weight: 700;
+    margin-top: 0.12rem;
+    line-height: 1.4;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(255, 3, 79, 0.3);
+}
+
+.hero .slogan span {
+    display: block;
+}
+
+.hero .desc {
+    font-size: 0.13rem;
+    color: #aaa;
+    margin-top: 0.16rem;
+    line-height: 1.6;
+    max-width: 5rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ============================================
+   3. TAG PILLS (卖点标签)
+   ============================================ */
+.tag-section {
+    padding: 0.2rem 0.16rem;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+}
+
+.tag-pills {
+    display: flex;
+    gap: 0.1rem;
+    padding: 0 0.08rem;
+}
+
+.tag-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.06rem;
+    padding: 0.08rem 0.2rem;
+    border-radius: 0.5rem;
+    font-size: 0.12rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.3s;
+    border: 1px solid transparent;
+}
+
+.tag-pill:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 3, 79, 0.3);
+}
+
+.tag-pill.red {
+    background: linear-gradient(135deg, #ff034f, #d4023e);
+    color: #fff;
+    border-color: #ff034f;
+}
+
+.tag-pill.gold {
+    background: linear-gradient(135deg, #ffd700, #f0a500);
+    color: #1a1a1a;
+}
+
+.tag-pill.orange {
+    background: linear-gradient(135deg, #ff6b35, #e55d2b);
+    color: #fff;
+}
+
+.tag-pill.rose {
+    background: linear-gradient(135deg, #e91e63, #c2185b);
+    color: #fff;
+}
+
+.tag-pill.purple {
+    background: linear-gradient(135deg, #9c27b0, #7b1fa2);
+    color: #fff;
+}
+
+.tag-pill .emoji {
+    font-size: 0.14rem;
+}
+
+/* ============================================
+   4. MAIN VISUAL IMAGE
+   ============================================ */
+.visual-section {
+    padding: 0.2rem 0.16rem;
+}
+
+.visual-card {
+    position: relative;
+    border-radius: 0.16rem;
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, #2a2b3a, #1e1f2e);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.visual-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Floating badge on image */
+.float-badge {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    gap: 0.06rem;
+    bottom: 0.16rem;
+    left: 0.16rem;
+}
+
+.float-badge .badge-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.04rem;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    color: #fff;
+    font-size: 0.11rem;
+    padding: 0.05rem 0.12rem;
+    border-radius: 0.2rem;
+    border: 1px solid rgba(255, 3, 79, 0.3);
+    animation: floatIn 0.5s ease-out;
+}
+
+.float-badge .badge-item .dot {
+    width: 0.06rem;
+    height: 0.06rem;
+    border-radius: 50%;
+    background: #ff034f;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes floatIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+}
+
+/* ============================================
+   5. AI GIRLFRIEND SECTION
+   ============================================ */
+.ai-section {
+    padding: 0.3rem 0.16rem;
+}
+
+.ai-transition-title {
+    text-align: center;
+    font-size: 0.22rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.2rem;
+    position: relative;
+}
+
+.ai-transition-title::after {
+    content: '';
+    display: block;
+    width: 0.6rem;
+    height: 0.03rem;
+    background: linear-gradient(90deg, #ff034f, #ffd700);
+    margin: 0.08rem auto 0;
+    border-radius: 0.02rem;
+}
+
+.ai-card {
+    background: linear-gradient(135deg, #2a2b3a 0%, #1e1f2e 100%);
+    border-radius: 0.16rem;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.ai-card .ai-image {
+    width: 100%;
+    aspect-ratio: 1/1.2;
+    object-fit: cover;
+    display: block;
+}
+
+.ai-card .ai-body {
+    padding: 0.2rem;
+    text-align: center;
+}
+
+.ai-card .ai-title {
+    font-size: 0.2rem;
+    font-weight: 700;
+    background: linear-gradient(135deg, #ff034f, #ff6b35);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.08rem;
+}
+
+.ai-card .ai-desc {
+    font-size: 0.12rem;
+    color: #aaa;
+    line-height: 1.5;
+    margin-bottom: 0.16rem;
+}
+
+.ai-card .ai-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.08rem;
+    background: linear-gradient(135deg, #ff034f, #d4023e);
+    color: #fff;
+    padding: 0.12rem 0.4rem;
+    border-radius: 0.5rem;
+    font-size: 0.14rem;
+    font-weight: 600;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px rgba(255, 3, 79, 0.3);
+}
+
+.ai-card .ai-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 3, 79, 0.5);
+}
+
+/* ============================================
+   6. DOWNLOAD SECTION
+   ============================================ */
+.download-section {
+    padding: 0.3rem 0.16rem;
+    text-align: center;
+}
+
+.download-section .section-title {
+    font-size: 0.2rem;
+    font-weight: 700;
+    margin-bottom: 0.04rem;
+}
+
+.download-section .section-sub {
+    font-size: 0.12rem;
+    color: #999;
+    margin-bottom: 0.2rem;
+}
+
+.download-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.12rem;
+    max-width: 5rem;
+    margin: 0 auto;
+}
+
+.download-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.08rem;
+    background: #2f3039;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #fff;
+    padding: 0.14rem 0.1rem;
+    border-radius: 0.12rem;
+    font-size: 0.13rem;
+    font-weight: 600;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.download-btn:hover {
+    background: #3a3b48;
+    border-color: #ff034f;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(255, 3, 79, 0.2);
+}
+
+.download-btn .btn-icon {
+    font-size: 0.18rem;
+}
+
+.download-btn.primary {
+    background: linear-gradient(135deg, #ff034f, #d4023e);
+    border-color: transparent;
+}
+
+.download-btn.primary:hover {
+    background: linear-gradient(135deg, #ff1a5e, #e4023e);
+}
+
+.download-btn.full {
+    grid-column: 1 / -1;
+}
+
+.download-footer {
+    margin-top: 0.16rem;
+    font-size: 0.1rem;
+    color: #777;
+    line-height: 1.5;
+}
+
+.download-footer a {
+    color: #ff034f;
+}
+
+/* ============================================
+   7. FOOTER
+   ============================================ */
+.page-footer {
+    padding: 0.2rem 0.16rem 0.4rem;
+    text-align: center;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.page-footer p {
+    font-size: 0.1rem;
+    color: #555;
+    line-height: 1.6;
+}
+
+/* ============================================
+   PC (Desktop) Styles (>750px)
+   ============================================ */
+@media (min-width: 750px) {
+    .container {
+        max-width: 100%;
+    }
+
+    .top-nav {
+        padding: 0.16rem 0.4rem;
+        max-width: 12rem;
+        margin: 0 auto;
+    }
+
+    .top-nav .brand .logo-text {
+        font-size: 0.42rem;
+    }
+
+    .top-nav .brand .subtitle {
+        font-size: 0.12rem;
+        max-width: 2.4rem;
+    }
+
+    .top-nav .nav-links {
+        gap: 0.24rem;
+    }
+
+    .top-nav .nav-links a {
+        font-size: 0.14rem;
+    }
+
+    .hero {
+        padding: 1rem 0.4rem 0.6rem;
+    }
+
+    .hero .brand-big {
+        font-size: 1.2rem;
+    }
+
+    .hero .slogan {
+        font-size: 0.36rem;
+    }
+
+    .hero .desc {
+        font-size: 0.16rem;
+        max-width: 6rem;
+    }
+
+    .tag-section {
+        padding: 0.3rem 0.4rem;
+        text-align: center;
+    }
+
+    .tag-pills {
+        justify-content: center;
+    }
+
+    .tag-pill {
+        padding: 0.1rem 0.28rem;
+        font-size: 0.14rem;
+    }
+
+    .visual-section {
+        padding: 0.3rem 0.4rem;
+        max-width: 8rem;
+        margin: 0 auto;
+    }
+
+    .visual-card {
+        aspect-ratio: 21/9;
+    }
+
+    .ai-section {
+        padding: 0.4rem 0.4rem;
+        max-width: 8rem;
+        margin: 0 auto;
+    }
+
+    .ai-transition-title {
+        font-size: 0.28rem;
+    }
+
+    .ai-card {
+        display: flex;
+        align-items: stretch;
+    }
+
+    .ai-card .ai-image {
+        width: 50%;
+        aspect-ratio: auto;
+    }
+
+    .ai-card .ai-body {
+        width: 50%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0.3rem;
+    }
+
+    .ai-card .ai-title {
+        font-size: 0.24rem;
+    }
+
+    .ai-card .ai-desc {
+        font-size: 0.14rem;
+    }
+
+    .download-section {
+        padding: 0.4rem 0.4rem;
+    }
+
+    .download-grid {
+        grid-template-columns: 1fr 1fr;
+        max-width: 6rem;
+    }
+
+    .download-btn {
+        padding: 0.16rem 0.2rem;
+        font-size: 0.15rem;
+    }
+}
+
+/* ============================================
+   Animations
+   ============================================ */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.hero, .tag-section, .visual-section, .ai-section, .download-section {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.tag-section { animation-delay: 0.1s; }
+.visual-section { animation-delay: 0.2s; }
+.ai-section { animation-delay: 0.3s; }
+.download-section { animation-delay: 0.4s; }
+
+/* ============================================
+   Placeholder image fallback
+   ============================================ */
+.img-placeholder {
+    background: linear-gradient(135deg, #2a2b3a 0%, #1e1f2e 50%, #2a2b3a 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+    font-size: 0.14rem;
+    position: relative;
+    overflow: hidden;
+}
+
+.img-placeholder::before {
+    content: '📷';
+    font-size: 0.4rem;
+    opacity: 0.3;
+}
